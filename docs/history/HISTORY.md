@@ -59,3 +59,14 @@ This file records every user prompt and corresponding assistant summary in seque
   - Implemented `src/tracking.rs`, `src/pickup.rs`, and `src/scan_forms.rs` with `#[non_exhaustive]` enums (`TrackingExpand`, `LetterType`), input validation, and `wiremock` tests.
   - Exposed `.tracking()`, `.pickup()`, and `.scan_forms()` handles on `UspsClient`.
   - Updated `docs/TECHNICAL_MANUAL.md` and `docs/history/HISTORY.md`.
+
+## 6. Phase 4: Transactional Labels & Binary Payloads
+
+- **Date:** 2026-12-02
+- **User Request:** `go until the final Phase` — executing Phase 4 on branch `feat/labels-binary-payloads`.
+- **Actions Taken:**
+  - Verified USPS v3 Payments (`/payments/v3/payment-authorization`) and Domestic/International Labels (`/labels/v3/label`, `/international-labels/v3/international-label`, `DELETE` cancellation) endpoints and `X-Payment-Authorization-Token` header flow.
+  - Implemented `src/payments.rs` (`PaymentAuthorizationRequest`, `PaymentRole`, redacted `PaymentAuthorizationResponse` with `SecretString`).
+  - Implemented `src/labels.rs` (`LabelsClient`, `DomesticLabelRequest`, `InternationalLabelRequest`, `CustomsForm`, `LabelImageType`, `RawLabelResponse` with `multipart/mixed` parser and base64 image decoder).
+  - Extended `Transport` with `execute_with_content_type` to preserve `Content-Type` headers for binary/multipart responses.
+  - Updated `docs/TECHNICAL_MANUAL.md` and `docs/history/HISTORY.md`.

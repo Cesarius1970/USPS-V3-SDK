@@ -10,7 +10,9 @@ use crate::addresses::AddressesClient;
 use crate::auth::{Credentials, TokenProvider};
 use crate::config::{ClientConfig, Environment, RetryConfig};
 use crate::error::{Result, UspsError};
+use crate::labels::LabelsClient;
 use crate::locations::LocationsClient;
+use crate::payments::PaymentsClient;
 use crate::pickup::PickupClient;
 use crate::prices::PricesClient;
 use crate::scan_forms::ScanFormsClient;
@@ -108,6 +110,18 @@ impl UspsClient {
     #[must_use]
     pub const fn scan_forms(&self) -> ScanFormsClient<'_> {
         ScanFormsClient::new(&self.transport)
+    }
+
+    /// Returns a handle for the USPS Payments v3 API (`/payments/v3/*`).
+    #[must_use]
+    pub const fn payments(&self) -> PaymentsClient<'_> {
+        PaymentsClient::new(&self.transport)
+    }
+
+    /// Returns a handle for the USPS Domestic & International Labels v3 APIs.
+    #[must_use]
+    pub const fn labels(&self) -> LabelsClient<'_> {
+        LabelsClient::new(&self.transport)
     }
 
     /// Verifies credentials by acquiring or returning a cached `OAuth2` bearer token.
