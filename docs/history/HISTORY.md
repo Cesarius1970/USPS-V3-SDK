@@ -48,3 +48,14 @@ This file records every user prompt and corresponding assistant summary in seque
   - Exposed `.addresses()`, `.locations()`, and `.prices()` handles on `UspsClient`.
   - Removed Phase 1 temporary `#[allow(dead_code)]` annotations in `transport.rs` and `error.rs`.
   - Updated `docs/TECHNICAL_MANUAL.md` and `docs/history/HISTORY.md`.
+
+## 5. Phase 3: Tracking & Operational APIs
+
+- **Date:** 2026-12-02
+- **User Request:** `go until the final Phase` — executing Phase 3 on branch `feat/tracking-pickup-scanforms`.
+- **Actions Taken:**
+  - Verified USPS v3 endpoints for Tracking (`/tracking/v3/tracking/{trackingNumber}`, `/notifications`, `/proof-of-delivery`), Carrier Pickup (`/pickup/v3/carrier-pickup/eligibility`, `/carrier-pickup`, `/carrier-pickup/{confirmationNumber}`), and SCAN Forms (`/scan-forms/v3/scan-form`).
+  - Extracted shared ISO-8601 date serde helpers into `src/serde_helpers.rs` (`iso_date`, `opt_iso_date`).
+  - Implemented `src/tracking.rs`, `src/pickup.rs`, and `src/scan_forms.rs` with `#[non_exhaustive]` enums (`TrackingExpand`, `LetterType`), input validation, and `wiremock` tests.
+  - Exposed `.tracking()`, `.pickup()`, and `.scan_forms()` handles on `UspsClient`.
+  - Updated `docs/TECHNICAL_MANUAL.md` and `docs/history/HISTORY.md`.

@@ -28,9 +28,9 @@ flowchart LR
 | `addresses` | Address validation, city/state lookup, ZIP code lookup | Implemented (Phase 2) |
 | `locations` | Post Office / drop-off locations search | Implemented (Phase 2) |
 | `prices` | Domestic & International price lookups | Implemented (Phase 2) |
-| `tracking` | Package tracking, proof, and notifications | Planned (Phase 3) |
-| `pickup` | Package pickup availability, scheduling, updates, cancellation | Planned (Phase 3) |
-| `scan_forms` | SCAN form generation | Planned (Phase 3) |
+| `tracking` | Package tracking, proof, and notifications | Implemented (Phase 3) |
+| `pickup` | Package pickup availability, scheduling, updates, cancellation | Implemented (Phase 3) |
+| `scan_forms` | SCAN form generation | Implemented (Phase 3) |
 | `labels` | Domestic/International labels, payment/account tokens, cancellation, binary/PDF/ZPL payloads | Planned (Phase 4) |
 
 ## 3. Authentication Flow (Design)

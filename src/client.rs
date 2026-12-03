@@ -11,7 +11,10 @@ use crate::auth::{Credentials, TokenProvider};
 use crate::config::{ClientConfig, Environment, RetryConfig};
 use crate::error::{Result, UspsError};
 use crate::locations::LocationsClient;
+use crate::pickup::PickupClient;
 use crate::prices::PricesClient;
+use crate::scan_forms::ScanFormsClient;
+use crate::tracking::TrackingClient;
 use crate::transport::Transport;
 
 /// Async client for the USPS v3 REST API ecosystem.
@@ -87,6 +90,24 @@ impl UspsClient {
     #[must_use]
     pub const fn prices(&self) -> PricesClient<'_> {
         PricesClient::new(&self.transport)
+    }
+
+    /// Returns a handle for the USPS Tracking v3 API (`/tracking/v3/*`).
+    #[must_use]
+    pub const fn tracking(&self) -> TrackingClient<'_> {
+        TrackingClient::new(&self.transport)
+    }
+
+    /// Returns a handle for the USPS Carrier Pickup v3 API (`/pickup/v3/*`).
+    #[must_use]
+    pub const fn pickup(&self) -> PickupClient<'_> {
+        PickupClient::new(&self.transport)
+    }
+
+    /// Returns a handle for the USPS SCAN Forms v3 API (`/scan-forms/v3/*`).
+    #[must_use]
+    pub const fn scan_forms(&self) -> ScanFormsClient<'_> {
+        ScanFormsClient::new(&self.transport)
     }
 
     /// Verifies credentials by acquiring or returning a cached `OAuth2` bearer token.
