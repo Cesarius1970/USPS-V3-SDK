@@ -7,6 +7,7 @@ use time::Date;
 
 use crate::addresses::validate_zip5;
 use crate::error::{Result, UspsError};
+use crate::serde_helpers::opt_iso_date;
 use crate::transport::Transport;
 
 /// Client handle for USPS Domestic and International Prices v3 endpoints.
@@ -312,27 +313,6 @@ pub struct ExtraServiceRate {
     pub name: Option<String>,
     /// Service price in USD.
     pub price: Option<f64>,
-}
-
-mod opt_iso_date {
-    use serde::{Serializer, ser::Error};
-    use time::Date;
-    use time::format_description::well_known::Iso8601;
-
-    // Serde's `with` contract requires `&Option<T>` by reference.
-    #[expect(clippy::ref_option, clippy::trivially_copy_pass_by_ref)]
-    pub fn serialize<S>(value: &Option<Date>, serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: Serializer,
-    {
-        match value {
-            Some(date) => {
-                let formatted = date.format(&Iso8601::DATE).map_err(S::Error::custom)?;
-                serializer.serialize_str(&formatted)
-            }
-            None => serializer.serialize_none(),
-        }
-    }
 }
 
 #[cfg(test)]

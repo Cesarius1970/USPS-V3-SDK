@@ -22,7 +22,11 @@ pub mod client;
 pub mod config;
 pub mod error;
 pub mod locations;
+pub mod pickup;
 pub mod prices;
+pub mod scan_forms;
+mod serde_helpers;
+pub mod tracking;
 mod transport;
 
 pub use client::{UspsClient, UspsClientBuilder};
