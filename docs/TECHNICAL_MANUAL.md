@@ -62,3 +62,58 @@ cargo clippy --all-targets --all-features --locked -- -D warnings
 cargo test --all-features
 cargo doc --no-deps --all-features
 ```
+
+---
+
+## 7. Final 100% USPS v3 API Coverage Audit (Phase 5)
+
+**Audit Date:** 2026-12-02  
+**Reference Source:** USPS Developer Portal (`developer.usps.com`) and `USPS/api-examples` v3 catalog.  
+**Verdict:** **Partial Coverage (~55% of total USPS v3 API families; 100% of core shipping/lookup/label MVP scope).**
+
+### 7.1 Coverage Matrix
+
+| USPS v3 API Family | SDK Module | Status | Notes |
+|--------------------|------------|--------|-------|
+| OAuth 2.0 (`/oauth2/v3/token`) | `auth` | Covered | `client_credentials`, caching, single-flight refresh, `401` replay |
+| Addresses 3.0 (`/addresses/v3/*`) | `addresses` | Covered | `address`, `city-state`, `zipcode` |
+| Locations 3.0 (`/locations/v3/*`) | `locations` | Partial | `dropoff-locations`, `post-office-locations`; missing collection boxes / kiosks |
+| Domestic Prices 3.0 (`/prices/v3/*`) | `prices` | Partial | `base-rates/search`, `total-rates/search`; missing `base-rates-list/search`, `extra-service-rates/search` |
+| International Prices 3.0 (`/international-prices/v3/*`) | `prices` | Partial | `base-rates/search`, `total-rates/search`; missing list/extra-service variants |
+| Tracking 3.0 (`/tracking/v3/*`) | `tracking` | Partial | `tracking/{num}`, `notifications`, `proof-of-delivery`; `v3r2` migration path pending |
+| Carrier Pickup 3.0 (`/pickup/v3/*`) | `pickup` | Covered | `eligibility`, `schedule`, `update`, `cancel` |
+| SCAN Forms 3.0 (`/scan-forms/v3/*`) | `scan_forms` | Covered | `POST /scan-forms/v3/scan-form` |
+| Payments 3.0 (`/payments/v3/*`) | `payments` | Covered | `POST /payments/v3/payment-authorization` |
+| Domestic Labels 3.0 (`/labels/v3/*`) | `labels` | Partial | `label` (`POST`/`DELETE`), raw/multipart; missing return labels & manifest endpoints |
+| International Labels 3.0 (`/international-labels/v3/*`) | `labels` | Covered | `international-label` (`POST`/`DELETE`), raw/multipart |
+| UserInfo 3.0 | — | Missing | User-granted CRID, MID, payment account & permit claims |
+| NCOA 3.0 | — | Missing | National Change of Address list cleansing |
+| Shipping Options 3.0 | — | Missing | Unified pricing + service standards search |
+| Service Standards 3.0 & International | — | Missing | Transit days / delivery benchmark lookups |
+| Service Standards Files 3.0 | — | Missing | Bulk transit standard file downloads |
+| Containers 3.0 | — | Missing | Intelligent Mail Container barcodes (`IMcb`) |
+| Subscriptions 3.0 / 4.0 (Webhooks) | — | Missing | Tracking, Addresses, Adjustments, Disputes webhook management |
+| Adjustments 3.0 | — | Missing | Automated Package Verification (APV) postage discrepancy lookups |
+| Appointments 3.0 (FAST) | — | Missing | Drop-ship appointment scheduling |
+
+### 7.2 Improvements for Currently Covered APIs
+
+1. **Typed Domain Enums:** Replace free-form `String` fields (`mail_class`, `processing_category`, `rate_indicator`, `account_type`) with `#[non_exhaustive]` enums + `Other(String)` fallback so compile-time safety improves without breaking on new USPS codes.
+2. **Pagination Stream Helper:** Add an async pagination helper (e.g. `futures::Stream` or cursor iterator) for `locations::post_office_locations` (`limit` / `offset`).
+3. **Payment Token Caching:** Add an optional `PaymentTokenProvider` wrapper (similar to `TokenProvider`) to cache and auto-refresh `X-Payment-Authorization-Token` across high-throughput label batches.
+4. **Tracking v3.2 (`v3r2`) Support:** Add configurable version path or `v3r2` client methods ahead of the USPS July 31, 2027 Tracking v3.0 retirement.
+5. **Typed Timestamps:** Parse `TrackingEvent::event_timestamp` into `time::OffsetDateTime` with raw string fallback.
+
+### 7.3 Step-by-Step Extension Plan (Phases 6–8)
+
+- **Phase 6 — Standards, Shipping Options & UserInfo:**
+  1. Implement `src/standards.rs` (`/service-standards/v3/*`, `/international-service-standards/v3/*`, `/service-standards-files/v3/*` streaming download).
+  2. Implement `src/shipping_options.rs` (`/shipping-options/v3/*`).
+  3. Implement `src/user_info.rs` (`/oauth2/v3/userinfo` or UserInfo 3.0 claims).
+- **Phase 7 — Enterprise Logistics (Containers, Adjustments, Appointments, NCOA):**
+  1. Implement `src/containers.rs` (`IMcb` aggregate tracking).
+  2. Implement `src/adjustments.rs` (PIC discrepancy queries).
+  3. Implement `src/appointments.rs` (FAST drop-ship appointments) and `src/ncoa.rs`.
+- **Phase 8 — Event-Driven Webhooks & Sub-Endpoint Completion:**
+  1. Implement `src/subscriptions.rs` for Tracking, Addresses, Adjustments, and Disputes webhook CRUD + signature verification helpers.
+  2. Fill remaining sub-endpoints in `prices` (`base-rates-list`, `extra-service-rates`), `locations` (collection boxes), and `labels` (return labels, `v3r2` tracking).

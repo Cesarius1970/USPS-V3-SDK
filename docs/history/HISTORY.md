@@ -70,3 +70,14 @@ This file records every user prompt and corresponding assistant summary in seque
   - Implemented `src/labels.rs` (`LabelsClient`, `DomesticLabelRequest`, `InternationalLabelRequest`, `CustomsForm`, `LabelImageType`, `RawLabelResponse` with `multipart/mixed` parser and base64 image decoder).
   - Extended `Transport` with `execute_with_content_type` to preserve `Content-Type` headers for binary/multipart responses.
   - Updated `docs/TECHNICAL_MANUAL.md` and `docs/history/HISTORY.md`.
+
+## 7. Phase 5: Hardening, Examples & Final 100% Coverage Audit
+
+- **Date:** 2026-12-02
+- **User Request:** `go until the final Phase` — executing Phase 5 on branch `docs/examples-and-coverage-audit`.
+- **Actions Taken:**
+  - Added runnable examples `examples/address_and_rates.rs` and `examples/label_workflow.rs`.
+  - Verified `cargo package --list` excludes `docs/history/**`.
+  - Audited implemented SDK against the live USPS v3 Developer Portal catalog (`developer.usps.com` / `USPS/api-examples`).
+  - Documented the complete Coverage Matrix, API improvement recommendations, and Phases 6–8 Extension Plan in `docs/TECHNICAL_MANUAL.md`.
+  - Ran full verification gate (`fmt`, `clippy`, `test`, `doc`).
