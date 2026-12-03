@@ -33,6 +33,9 @@ flowchart LR
 | `scan_forms` | SCAN form generation | Implemented (Phase 3) |
 | `payments` | Payment authorization tokens (`X-Payment-Authorization-Token`) | Implemented (Phase 4) |
 | `labels` | Domestic/International labels, cancellation, binary/PDF/ZPL & multipart payloads | Implemented (Phase 4) |
+| `standards` | Service Standards Directory, International Standards, Standards Files | Implemented (Phase 6) |
+| `shipping_options` | Unified pricing + service standards search (`/shipments/v3/options/search`) | Implemented (Phase 6) |
+| `user_info` | OIDC UserInfo 3.0 claims (`CRID`s, `MID`s, account claims) | Implemented (Phase 6) |
 
 ## 3. Authentication Flow (Design)
 
@@ -86,11 +89,10 @@ cargo doc --no-deps --all-features
 | Payments 3.0 (`/payments/v3/*`) | `payments` | Covered | `POST /payments/v3/payment-authorization` |
 | Domestic Labels 3.0 (`/labels/v3/*`) | `labels` | Partial | `label` (`POST`/`DELETE`), raw/multipart; missing return labels & manifest endpoints |
 | International Labels 3.0 (`/international-labels/v3/*`) | `labels` | Covered | `international-label` (`POST`/`DELETE`), raw/multipart |
-| UserInfo 3.0 | — | Missing | User-granted CRID, MID, payment account & permit claims |
+| UserInfo 3.0 (`/oauth2-oidc/v3/userinfo`) | `user_info` | Covered | User-granted CRID, MID, and OIDC claims |
+| Shipping Options 3.0 (`/shipments/v3/options/*`) | `shipping_options` | Covered | Unified pricing + service standards search |
+| Service Standards 3.0 & International & Files | `standards` | Covered | `zip5Codes`, `reporter`, `estimates`, `files`, `generate-signed-url` |
 | NCOA 3.0 | — | Missing | National Change of Address list cleansing |
-| Shipping Options 3.0 | — | Missing | Unified pricing + service standards search |
-| Service Standards 3.0 & International | — | Missing | Transit days / delivery benchmark lookups |
-| Service Standards Files 3.0 | — | Missing | Bulk transit standard file downloads |
 | Containers 3.0 | — | Missing | Intelligent Mail Container barcodes (`IMcb`) |
 | Subscriptions 3.0 / 4.0 (Webhooks) | — | Missing | Tracking, Addresses, Adjustments, Disputes webhook management |
 | Adjustments 3.0 | — | Missing | Automated Package Verification (APV) postage discrepancy lookups |

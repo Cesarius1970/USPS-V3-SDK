@@ -16,8 +16,11 @@ use crate::payments::PaymentsClient;
 use crate::pickup::PickupClient;
 use crate::prices::PricesClient;
 use crate::scan_forms::ScanFormsClient;
+use crate::shipping_options::ShippingOptionsClient;
+use crate::standards::StandardsClient;
 use crate::tracking::TrackingClient;
 use crate::transport::Transport;
+use crate::user_info::UserInfoClient;
 
 /// Async client for the USPS v3 REST API ecosystem.
 #[derive(Debug, Clone)]
@@ -122,6 +125,24 @@ impl UspsClient {
     #[must_use]
     pub const fn labels(&self) -> LabelsClient<'_> {
         LabelsClient::new(&self.transport)
+    }
+
+    /// Returns a handle for USPS Service Standards v3 APIs.
+    #[must_use]
+    pub const fn standards(&self) -> StandardsClient<'_> {
+        StandardsClient::new(&self.transport)
+    }
+
+    /// Returns a handle for the USPS Shipping Options v3 API (`/shipments/v3/options/*`).
+    #[must_use]
+    pub const fn shipping_options(&self) -> ShippingOptionsClient<'_> {
+        ShippingOptionsClient::new(&self.transport)
+    }
+
+    /// Returns a handle for the USPS `UserInfo` 3.0 API (`/oauth2-oidc/v3/userinfo`).
+    #[must_use]
+    pub const fn user_info(&self) -> UserInfoClient<'_> {
+        UserInfoClient::new(&self.transport)
     }
 
     /// Verifies credentials by acquiring or returning a cached `OAuth2` bearer token.

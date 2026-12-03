@@ -81,3 +81,13 @@ This file records every user prompt and corresponding assistant summary in seque
   - Audited implemented SDK against the live USPS v3 Developer Portal catalog (`developer.usps.com` / `USPS/api-examples`).
   - Documented the complete Coverage Matrix, API improvement recommendations, and Phases 6–8 Extension Plan in `docs/TECHNICAL_MANUAL.md`.
   - Ran full verification gate (`fmt`, `clippy`, `test`, `doc`).
+
+## 8. Phase 6 & Publication Readiness Review
+
+- **Date:** 2026-12-02
+- **User Request:** Implement Phase 6, review documentation for `crates.io` and GitHub standards using `https://github.com/Cesarius1970/USPS-V3-SDK.git`, and perform final commit.
+- **Actions Taken:**
+  - Verified live USPS v3 endpoints for Service Standards (`/service-standards-directory/v3/*`, `/international-service-standards/v3/estimates`, `/service-standards-files/v3/*`), Shipping Options (`/shipments/v3/options/search`), and UserInfo (`/oauth2-oidc/v3/userinfo`).
+  - Implemented `src/standards.rs`, `src/shipping_options.rs`, and `src/user_info.rs`, wired `.standards()`, `.shipping_options()`, and `.user_info()` onto `UspsClient`, and added `wiremock` tests.
+  - Updated `Cargo.toml` (`repository`, `homepage`, `documentation` pointing to `Cesarius1970/USPS-V3-SDK` and `docs.rs/usps-v3-sdk`), refreshed `README.md` with badges, MSRV, feature table, and Quick Start, added `CHANGELOG.md`, and updated `docs/TECHNICAL_MANUAL.md`.
+  - Configured git remote `origin` to `https://github.com/Cesarius1970/USPS-V3-SDK.git` and ran the full verification gate + `cargo publish --dry-run`.
