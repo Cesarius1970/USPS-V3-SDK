@@ -37,3 +37,14 @@ This file records every user prompt and corresponding assistant summary in seque
   - Implemented `src/config.rs` (`Environment`, `RetryConfig`, `ClientConfig`), `src/error.rs` (`UspsError`, `ApiError`, `ApiErrorDetail`, OAuth2 & API error parsers), `src/auth.rs` (single-flight `TokenProvider` with `secrecy::SecretString` and 60s expiry skew), `src/transport.rs` (`Transport` with `401` single-refresh replay, `429 Retry-After`, and idempotency-gated exponential backoff with jitter), and `src/client.rs` (`UspsClient`, `UspsClientBuilder`).
   - Added `wiremock` unit tests covering OAuth2 caching/invalidation, idempotent `GET` retries vs non-idempotent `POST` non-retry, error parsing, and builder validation.
   - Updated `docs/TECHNICAL_MANUAL.md` and `docs/history/HISTORY.md`.
+
+## 4. Phase 2: Read-Only & Lookup APIs
+
+- **Date:** 2026-12-02
+- **User Request:** `go until the final Phase` — executing Phase 2 on branch `feat/lookup-apis`.
+- **Actions Taken:**
+  - Verified USPS v3 endpoints for Addresses (`/addresses/v3/address`, `/addresses/v3/city-state`, `/addresses/v3/zipcode`), Locations (`/locations/v3/dropoff-locations`, `/locations/v3/post-office-locations`), and Domestic/International Prices (`/prices/v3/{base-rates,total-rates}/search`, `/international-prices/v3/{base-rates,total-rates}/search`).
+  - Implemented `src/addresses.rs`, `src/locations.rs`, and `src/prices.rs` with input validation, `time::Date` ISO-8601 serialization, and `wiremock` unit tests.
+  - Exposed `.addresses()`, `.locations()`, and `.prices()` handles on `UspsClient`.
+  - Removed Phase 1 temporary `#[allow(dead_code)]` annotations in `transport.rs` and `error.rs`.
+  - Updated `docs/TECHNICAL_MANUAL.md` and `docs/history/HISTORY.md`.

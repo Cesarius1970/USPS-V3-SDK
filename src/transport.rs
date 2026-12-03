@@ -49,7 +49,6 @@ impl Transport {
     }
 
     /// Executes an authenticated request and deserializes a JSON response.
-    #[allow(dead_code)]
     pub(crate) async fn request_json<T, B>(
         &self,
         method: Method,
@@ -69,7 +68,6 @@ impl Transport {
     }
 
     /// Executes an authenticated request and returns raw response bytes.
-    #[allow(dead_code)]
     pub(crate) async fn execute_bytes<B>(
         &self,
         method: Method,
@@ -158,7 +156,6 @@ impl Transport {
     }
 }
 
-#[allow(dead_code)]
 const fn is_idempotent(method: &Method) -> bool {
     matches!(
         *method,
@@ -166,19 +163,16 @@ const fn is_idempotent(method: &Method) -> bool {
     )
 }
 
-#[allow(dead_code)]
 fn is_retryable_transport(err: &reqwest::Error) -> bool {
     err.is_timeout() || err.is_connect()
 }
 
-#[allow(dead_code)]
 fn parse_retry_after(headers: &HeaderMap) -> Option<Duration> {
     let raw = headers.get(RETRY_AFTER)?.to_str().ok()?.trim();
     raw.parse::<u64>().ok().map(Duration::from_secs)
 }
 
 /// Applies up to +25% deterministic-ish jitter without pulling a random crate.
-#[allow(dead_code)]
 fn apply_jitter(duration: Duration, attempt: u32) -> Duration {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)

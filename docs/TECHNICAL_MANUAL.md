@@ -25,9 +25,9 @@ flowchart LR
 | `auth` | Thread-safe OAuth 2.0 `client_credentials` token cache and single-flight refresh | Implemented (Phase 1) |
 | `transport` | `reqwest` wrapper, `401` refresh, `429 Retry-After`, idempotent `5xx` backoff + jitter | Implemented (Phase 1) |
 | `client` | `UspsClient` and fluent `UspsClientBuilder` | Implemented (Phase 1) |
-| `addresses` | Address validation, city/state lookup, ZIP code lookup | Planned (Phase 2) |
-| `locations` | Post Office / drop-off locations search | Planned (Phase 2) |
-| `prices` | Domestic & International price lookups | Planned (Phase 2) |
+| `addresses` | Address validation, city/state lookup, ZIP code lookup | Implemented (Phase 2) |
+| `locations` | Post Office / drop-off locations search | Implemented (Phase 2) |
+| `prices` | Domestic & International price lookups | Implemented (Phase 2) |
 | `tracking` | Package tracking, proof, and notifications | Planned (Phase 3) |
 | `pickup` | Package pickup availability, scheduling, updates, cancellation | Planned (Phase 3) |
 | `scan_forms` | SCAN form generation | Planned (Phase 3) |

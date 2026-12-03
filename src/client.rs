@@ -6,9 +6,12 @@ use std::time::Duration;
 use secrecy::SecretString;
 use url::Url;
 
+use crate::addresses::AddressesClient;
 use crate::auth::{Credentials, TokenProvider};
 use crate::config::{ClientConfig, Environment, RetryConfig};
 use crate::error::{Result, UspsError};
+use crate::locations::LocationsClient;
+use crate::prices::PricesClient;
 use crate::transport::Transport;
 
 /// Async client for the USPS v3 REST API ecosystem.
@@ -66,6 +69,24 @@ impl UspsClient {
     #[must_use]
     pub fn base_url(&self) -> &Url {
         self.transport.base_url()
+    }
+
+    /// Returns a handle for the USPS Addresses v3 API (`/addresses/v3/*`).
+    #[must_use]
+    pub const fn addresses(&self) -> AddressesClient<'_> {
+        AddressesClient::new(&self.transport)
+    }
+
+    /// Returns a handle for the USPS Locations v3 API (`/locations/v3/*`).
+    #[must_use]
+    pub const fn locations(&self) -> LocationsClient<'_> {
+        LocationsClient::new(&self.transport)
+    }
+
+    /// Returns a handle for the USPS Domestic & International Prices v3 APIs.
+    #[must_use]
+    pub const fn prices(&self) -> PricesClient<'_> {
+        PricesClient::new(&self.transport)
     }
 
     /// Verifies credentials by acquiring or returning a cached `OAuth2` bearer token.
