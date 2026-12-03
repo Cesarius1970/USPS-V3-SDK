@@ -88,14 +88,12 @@ pub struct ApiErrorDetail {
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[allow(dead_code)]
 struct UspsErrorEnvelope {
     api_version: Option<String>,
     error: UspsErrorBody,
 }
 
 #[derive(Debug, Deserialize)]
-#[allow(dead_code)]
 struct UspsErrorBody {
     code: Option<String>,
     message: Option<String>,
@@ -127,7 +125,6 @@ pub(crate) fn parse_oauth_error(status: StatusCode, body: &str) -> UspsError {
 }
 
 /// Parses a USPS v3 resource endpoint error response body.
-#[allow(dead_code)]
 pub(crate) fn parse_api_error(
     status: StatusCode,
     body: &str,
@@ -171,7 +168,6 @@ pub(crate) fn parse_api_error(
     })
 }
 
-#[allow(dead_code)]
 fn non_empty_trimmed(s: &str) -> Option<String> {
     let trimmed = s.trim();
     if trimmed.is_empty() {

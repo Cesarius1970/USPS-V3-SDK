@@ -16,10 +16,13 @@
 
 #![deny(missing_docs)]
 
+pub mod addresses;
 mod auth;
 pub mod client;
 pub mod config;
 pub mod error;
+pub mod locations;
+pub mod prices;
 mod transport;
 
 pub use client::{UspsClient, UspsClientBuilder};
