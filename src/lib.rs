@@ -1,19 +1,27 @@
 //! Strongly-typed, async Rust SDK for the USPS v3 REST API ecosystem.
 //!
-//! This crate is being built incrementally. Phase 0 establishes crate
-//! structure, lints, governance documentation, and CI verification.
+//! # Quick Start
+//!
+//! ```no_run
+//! use usps_v3_sdk::{Environment, UspsClient};
+//!
+//! # async fn run() -> usps_v3_sdk::Result<()> {
+//! let client = UspsClient::builder("client-id", "client-secret")
+//!     .environment(Environment::Sandbox)
+//!     .build()?;
+//! println!("Configured base URL: {}", client.base_url());
+//! # Ok(())
+//! # }
+//! ```
 
 #![deny(missing_docs)]
 
-/// Crate version reported in metadata.
-pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+mod auth;
+pub mod client;
+pub mod config;
+pub mod error;
+mod transport;
 
-#[cfg(test)]
-mod tests {
-    use super::VERSION;
-
-    #[test]
-    fn version_is_non_empty() {
-        assert_ne!(VERSION, "");
-    }
-}
+pub use client::{UspsClient, UspsClientBuilder};
+pub use config::{ClientConfig, Environment, PRODUCTION_BASE_URL, RetryConfig, SANDBOX_BASE_URL};
+pub use error::{ApiError, ApiErrorDetail, Result, UspsError};

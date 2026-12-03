@@ -16,21 +16,22 @@ flowchart LR
     Http --> Usps["USPS v3 REST APIs"]
 ```
 
-### Planned Module Responsibilities
+### Implemented & Planned Module Responsibilities
 
-| Module | Responsibility | Target Phase |
-|--------|---------------|--------------|
-| `config` / `env` | `Environment` (`Production`, `Sandbox`, custom base URL) and `ClientConfig` | Phase 1 |
-| `error` | Strongly-typed `UspsError` hierarchy (`thiserror`), USPS error payload parsing | Phase 1 |
-| `auth` | Thread-safe OAuth 2.0 `client_credentials` token cache and automatic refresh | Phase 1 |
-| `transport` | `reqwest` wrapper, `401` refresh, `429 Retry-After`, idempotent `5xx` backoff + jitter | Phase 1 |
-| `addresses` | Address validation, city/state lookup, ZIP code lookup | Phase 2 |
-| `locations` | Post Office / drop-off locations search | Phase 2 |
-| `prices` | Domestic & International price lookups | Phase 2 |
-| `tracking` | Package tracking, proof, and notifications | Phase 3 |
-| `pickup` | Package pickup availability, scheduling, updates, cancellation | Phase 3 |
-| `scan_forms` | SCAN form generation | Phase 3 |
-| `labels` | Domestic/International labels, payment/account tokens, cancellation, binary/PDF/ZPL payloads | Phase 4 |
+| Module | Responsibility | Status |
+|--------|---------------|--------|
+| `config` | `Environment` (`Production`, `Sandbox`, `Custom`), `ClientConfig`, `RetryConfig` | Implemented (Phase 1) |
+| `error` | Strongly-typed `UspsError` hierarchy (`thiserror`), `ApiError`, OAuth2 & USPS error parsing | Implemented (Phase 1) |
+| `auth` | Thread-safe OAuth 2.0 `client_credentials` token cache and single-flight refresh | Implemented (Phase 1) |
+| `transport` | `reqwest` wrapper, `401` refresh, `429 Retry-After`, idempotent `5xx` backoff + jitter | Implemented (Phase 1) |
+| `client` | `UspsClient` and fluent `UspsClientBuilder` | Implemented (Phase 1) |
+| `addresses` | Address validation, city/state lookup, ZIP code lookup | Planned (Phase 2) |
+| `locations` | Post Office / drop-off locations search | Planned (Phase 2) |
+| `prices` | Domestic & International price lookups | Planned (Phase 2) |
+| `tracking` | Package tracking, proof, and notifications | Planned (Phase 3) |
+| `pickup` | Package pickup availability, scheduling, updates, cancellation | Planned (Phase 3) |
+| `scan_forms` | SCAN form generation | Planned (Phase 3) |
+| `labels` | Domestic/International labels, payment/account tokens, cancellation, binary/PDF/ZPL payloads | Planned (Phase 4) |
 
 ## 3. Authentication Flow (Design)
 

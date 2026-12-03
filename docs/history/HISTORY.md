@@ -27,3 +27,13 @@ This file records every user prompt and corresponding assistant summary in seque
   - Created `src/lib.rs` with `#![deny(missing_docs)]` and initial unit test, plus `README.md` and `.gitignore`.
   - Created `docs/TECHNICAL_MANUAL.md`, `docs/history/HISTORY.md`, and `.github/workflows/ci.yml`.
   - Ran `cargo fmt --check`, `cargo clippy --all-targets --all-features --locked -- -D warnings`, `cargo test --all-features`, and `cargo doc --no-deps --all-features`.
+
+## 3. Phase 1: Core Client, Auth & Error Foundation
+
+- **Date:** 2026-12-02
+- **User Request:** `go until the final Phase` — executing Phase 1 on branch `feat/core-client-auth`.
+- **Actions Taken:**
+  - Verified official USPS v3 base URLs (`https://apis.usps.com`, `https://apis-tem.usps.com`), `/oauth2/v3/token` JSON client-credentials flow, and USPS v3 JSON error envelope schemas.
+  - Implemented `src/config.rs` (`Environment`, `RetryConfig`, `ClientConfig`), `src/error.rs` (`UspsError`, `ApiError`, `ApiErrorDetail`, OAuth2 & API error parsers), `src/auth.rs` (single-flight `TokenProvider` with `secrecy::SecretString` and 60s expiry skew), `src/transport.rs` (`Transport` with `401` single-refresh replay, `429 Retry-After`, and idempotency-gated exponential backoff with jitter), and `src/client.rs` (`UspsClient`, `UspsClientBuilder`).
+  - Added `wiremock` unit tests covering OAuth2 caching/invalidation, idempotent `GET` retries vs non-idempotent `POST` non-retry, error parsing, and builder validation.
+  - Updated `docs/TECHNICAL_MANUAL.md` and `docs/history/HISTORY.md`.
