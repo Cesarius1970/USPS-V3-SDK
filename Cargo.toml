@@ -1,0 +1,43 @@
+[package]
+name = "usps-v3-sdk"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["César A Vergara Buenaventura <cesarvergarab@gmail.com>"]
+description = "Strongly-typed, async Rust SDK for the USPS v3 REST API ecosystem"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/cesarvergarab/usps-v3-sdk"
+readme = "README.md"
+keywords = ["usps", "shipping", "api", "sdk", "async"]
+categories = ["api-bindings", "asynchronous", "web-programming::http-client"]
+exclude = ["docs/history/**"]
+
+[features]
+default = ["rustls-tls"]
+rustls-tls = ["reqwest/rustls-tls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+secrecy = "0.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+time = { version = "0.3", features = ["formatting", "parsing", "serde"] }
+tokio = { version = "1.44", features = ["sync", "time"] }
+url = { version = "2.5", features = ["serde"] }
+
+[dev-dependencies]
+tokio = { version = "1.44", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
