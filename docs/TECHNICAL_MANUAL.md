@@ -31,7 +31,8 @@ flowchart LR
 | `tracking` | Package tracking, proof, and notifications | Implemented (Phase 3) |
 | `pickup` | Package pickup availability, scheduling, updates, cancellation | Implemented (Phase 3) |
 | `scan_forms` | SCAN form generation | Implemented (Phase 3) |
-| `labels` | Domestic/International labels, payment/account tokens, cancellation, binary/PDF/ZPL payloads | Planned (Phase 4) |
+| `payments` | Payment authorization tokens (`X-Payment-Authorization-Token`) | Implemented (Phase 4) |
+| `labels` | Domestic/International labels, cancellation, binary/PDF/ZPL & multipart payloads | Implemented (Phase 4) |
 
 ## 3. Authentication Flow (Design)
 

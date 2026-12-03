@@ -4,7 +4,7 @@
 use std::sync::Arc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use reqwest::header::{HeaderMap, RETRY_AFTER};
+use reqwest::header::{CONTENT_TYPE, HeaderMap, RETRY_AFTER};
 use reqwest::{Method, StatusCode};
 use secrecy::ExposeSecret;
 use serde::Serialize;
@@ -79,6 +79,24 @@ impl Transport {
     where
         B: Serialize + ?Sized,
     {
+        let (_, bytes) = self
+            .execute_with_content_type(method, path, query, body, extra_headers)
+            .await?;
+        Ok(bytes)
+    }
+
+    /// Executes an authenticated request and returns `(Content-Type, raw bytes)`.
+    pub(crate) async fn execute_with_content_type<B>(
+        &self,
+        method: Method,
+        path: &str,
+        query: Option<&[(&str, &str)]>,
+        body: Option<&B>,
+        extra_headers: Option<&HeaderMap>,
+    ) -> Result<(Option<String>, Vec<u8>)>
+    where
+        B: Serialize + ?Sized,
+    {
         let url = self.base_url.join(path.trim_start_matches('/'))?;
         let idempotent = is_idempotent(&method);
         let mut auth_refreshed = false;
@@ -118,9 +136,14 @@ impl Transport {
 
             let status = response.status();
             let retry_after = parse_retry_after(response.headers());
+            let content_type = response
+                .headers()
+                .get(CONTENT_TYPE)
+                .and_then(|v| v.to_str().ok())
+                .map(ToOwned::to_owned);
 
             if status.is_success() {
-                return Ok(response.bytes().await?.to_vec());
+                return Ok((content_type, response.bytes().await?.to_vec()));
             }
 
             // Refresh expired/revoked token once on 401 before failing.
