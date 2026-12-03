@@ -28,8 +28,11 @@ pub mod pickup;
 pub mod prices;
 pub mod scan_forms;
 mod serde_helpers;
+pub mod shipping_options;
+pub mod standards;
 pub mod tracking;
 mod transport;
+pub mod user_info;
 
 pub use client::{UspsClient, UspsClientBuilder};
 pub use config::{ClientConfig, Environment, PRODUCTION_BASE_URL, RetryConfig, SANDBOX_BASE_URL};
